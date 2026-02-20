@@ -8,7 +8,7 @@ interface HeroSectionProps {
     titleSmall: string;
     titleLarge: string;
     subtitle?: string;
-    backgroundImage: string;
+    backgroundImage: any;
     searchType?: "hotels" | "tours" | "packages";
     city?: string;
     weatherTemp?: number;
