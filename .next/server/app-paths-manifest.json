@@ -1,7 +1,5 @@
 {
-  "/contact/page": "app/contact/page.js",
+  "/uae/umrah/page": "app/uae/umrah/page.js",
   "/page": "app/page.js",
-  "/uae/tours/page": "app/uae/tours/page.js",
-  "/about/page": "app/about/page.js",
-  "/uae/safari/page": "app/uae/safari/page.js"
+  "/about/page": "app/about/page.js"
 }

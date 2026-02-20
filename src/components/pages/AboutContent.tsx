@@ -167,13 +167,15 @@ export default function AboutContent() {
     const containerRef = useRef(null);
     const { scrollYProgress } = useScroll({
         target: containerRef,
-        offset: ["start end", "end start"]
+        offset: ["start end", "end start"],
+        layoutEffect: false
     });
 
     const timelineRef = useRef(null);
     const { scrollYProgress: timelineProgress } = useScroll({
         target: timelineRef,
-        offset: ["start center", "end center"]
+        offset: ["start center", "end center"],
+        layoutEffect: false
     });
 
     const scaleY = useTransform(timelineProgress, [0, 1], [0, 1]);
@@ -706,57 +708,6 @@ export default function AboutContent() {
                 </div>
             </section>
 
-            {/* ─── FINAL CTA: THE VOYAGE REIMAGINED (REFINED) ─── */}
-            <section className="py-24 md:py-32 bg-white relative overflow-hidden">
-                <div className="max-w-[1400px] mx-auto px-6">
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.98 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true }}
-                        className="bg-[#050505] rounded-[60px] p-12 md:p-24 relative overflow-hidden shadow-[0_60px_80px_-40px_rgba(0,0,0,0.5)]"
-                    >
-                        {/* High-end ambient visual background */}
-                        <div className="absolute inset-0 z-0">
-                            <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_20%_20%,rgba(212,175,55,0.05),transparent_60%)]" />
-                            <div className="absolute -top-40 -right-40 w-[500px] h-[500px] bg-gold/5 blur-[100px] rounded-full" />
-                        </div>
-
-                        <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-16">
-                            <div className="text-left space-y-8 max-w-2xl">
-                                <div className="space-y-4">
-                                    <div className="flex items-center gap-4 text-gold">
-                                        <div className="h-[1px] w-8 bg-gold/40" />
-                                        <span className="font-black text-[10px] tracking-[0.6em] uppercase">The Next Chapter</span>
-                                    </div>
-                                    <h2 className="text-4xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none">
-                                        Architecting <br />
-                                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-white/30 italic font-serif lowercase tracking-normal font-medium">The Next Voyage.</span>
-                                    </h2>
-                                </div>
-                                <p className="text-white/40 text-sm font-medium tracking-widest uppercase leading-relaxed max-w-lg border-l border-gold/30 pl-8">
-                                    Strategic safety solutions & bespoke coordination <br /> orchestrating excellence <span className="text-gold">since 2016.</span>
-                                </p>
-                            </div>
-
-                            <div className="flex-shrink-0">
-                                <motion.button
-                                    whileHover={{ scale: 1.05, y: -2 }}
-                                    whileTap={{ scale: 0.95 }}
-                                    className="group relative bg-white text-night px-12 py-6 rounded-2xl text-[10px] font-black tracking-[0.4em] uppercase transition-all overflow-hidden"
-                                >
-                                    <div className="absolute inset-0 bg-gold translate-y-[101%] group-hover:translate-y-0 transition-transform duration-500 ease-out" />
-                                    <span className="relative z-10 group-hover:text-night">Initialize Partnership</span>
-                                </motion.button>
-                            </div>
-                        </div>
-
-                        {/* Subtle decorative watermark */}
-                        <div className="absolute -bottom-6 right-10 opacity-[0.02] select-none pointer-events-none">
-                            <h3 className="text-[120px] font-black text-white leading-none">AERO</h3>
-                        </div>
-                    </motion.div>
-                </div>
-            </section>
 
         </div>
     );

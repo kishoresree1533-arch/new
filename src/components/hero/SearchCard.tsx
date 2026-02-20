@@ -1,9 +1,8 @@
 "use client";
-import { useState } from "react";
+import { useState, ChangeEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
     MapPin,
-    ChevronDown,
     Building2,
     GlassWater,
     Car,
@@ -11,7 +10,10 @@ import {
     Sailboat,
     Calendar,
     Users,
-    Search
+    Search,
+    SlidersHorizontal,
+    Plus,
+    Minus
 } from "lucide-react";
 
 interface SearchCardProps {
@@ -29,123 +31,187 @@ export default function SearchCard({ type = "hotels" }: SearchCardProps) {
 
     const initialTab = categories.findIndex(cat => cat.id === type);
     const [activeTab, setActiveTab] = useState(initialTab === -1 ? 0 : initialTab);
+    const [isFocused, setIsFocused] = useState<string | null>(null);
+
+    // Form States
+    const [location, setLocation] = useState("");
+    const [travelers, setTravelers] = useState(2);
+    const [budget, setBudget] = useState(2500);
+    const [date, setDate] = useState("");
+
+    const handleBudgetChange = (e: ChangeEvent<HTMLInputElement>) => {
+        setBudget(parseInt(e.target.value));
+    };
+
+    const incrementTravelers = () => setTravelers(prev => Math.min(prev + 1, 20));
+    const decrementTravelers = () => setTravelers(prev => Math.max(prev - 1, 1));
 
     return (
         <motion.div
-            className="relative flex items-stretch"
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
+            className="relative flex flex-col w-full max-w-[480px]"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
         >
-            {/* ─── SLIM COMPACT SIDEBAR ─── */}
-            <div className="w-[54px] bg-black/60 backdrop-blur-2xl border-l border-t border-b border-white/10 rounded-l-[20px] flex flex-col items-center py-6 gap-6 z-20">
+            {/* ─── FLOATING CATEGORY TABS ─── */}
+            <div className="flex items-center gap-1 mb-4 overflow-x-auto pb-2 scrollbar-none px-1">
                 {categories.map((cat, idx) => (
                     <button
                         key={cat.id}
                         onClick={() => setActiveTab(idx)}
-                        className="relative flex items-center justify-center outline-none group"
+                        className={`relative px-5 py-2.5 rounded-full flex items-center gap-2 transition-all duration-300 whitespace-nowrap group ${activeTab === idx
+                                ? "text-night"
+                                : "text-white/40 hover:text-white/70 bg-white/5 backdrop-blur-md"
+                            }`}
                     >
-                        <motion.div
-                            className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-300 ${activeTab === idx
-                                ? "bg-gold text-night shadow-[0_5px_15px_rgba(201,151,58,0.4)]"
-                                : "text-white/30 hover:text-white/70"
-                                }`}
-                            whileHover={{ scale: 1.1 }}
-                        >
-                            <cat.Icon size={18} strokeWidth={1.5} />
-                        </motion.div>
-
-                        {/* Tooltip on hover */}
-                        <div className="absolute left-[60px] px-3 py-1 bg-gold text-night text-[8px] font-bold uppercase tracking-widest rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-50">
+                        {activeTab === idx && (
+                            <motion.div
+                                layoutId="activeTabBg"
+                                className="absolute inset-0 bg-gold rounded-full shadow-[0_4px_15px_rgba(201,151,58,0.4)]"
+                                transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                            />
+                        )}
+                        <cat.Icon size={16} className="relative z-10" strokeWidth={2} />
+                        <span className="relative z-10 font-condensed tracking-wider text-[11px] uppercase font-bold">
                             {cat.label}
-                        </div>
+                        </span>
                     </button>
                 ))}
             </div>
 
-            {/* ─── COMPACT LUXURY CARD ─── */}
-            <div className="w-[280px] xl:w-[310px] bg-night/80 backdrop-blur-[40px] border border-white/10 rounded-r-[20px] p-6 xl:p-8 shadow-2xl relative overflow-hidden flex flex-col">
+            {/* ─── MAIN CONSOLE CARD ─── */}
+            <div className="relative group/card">
+                <div className="absolute -inset-[1px] bg-gradient-to-br from-gold/30 via-transparent to-white/10 rounded-[28px] blur-[1px] opacity-10 group-hover/card:opacity-30 transition-opacity" />
 
-                {/* Header Section */}
-                <div className="mb-6 relative z-10">
-                    <span className="text-gold font-condensed tracking-[0.4em] text-[9px] uppercase font-bold block mb-1 opacity-60">
-                        Stay With Us
-                    </span>
-                    <h2 className="text-white font-serif text-[22px] leading-tight flex items-center gap-2">
-                        {categories[activeTab].label} <span className="text-[12px] opacity-20 font-sans tracking-widest uppercase">Select</span>
-                    </h2>
-                </div>
+                <div className="relative bg-night/85 backdrop-blur-[50px] border border-white/5 rounded-[28px] p-7 xl:p-9 shadow-[0_40px_100px_rgba(0,0,0,0.6)] overflow-hidden">
+                    <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 blur-[60px] rounded-full pointer-events-none" />
 
-                {/* FIELDS CONTAINER */}
-                <div className="space-y-4 relative z-10 flex-1">
-
-                    {/* Destination Field */}
-                    <div className="space-y-1.5 focus-within:translate-x-1 transition-transform">
-                        <label className="text-[8px] uppercase tracking-[0.2em] text-white/30 font-bold ml-1">Location</label>
-                        <div className="flex items-center gap-3 border-b border-white/10 pb-2 transition-all focus-within:border-gold/50">
-                            <MapPin size={14} className="text-gold opacity-60" />
-                            <input
-                                type="text"
-                                placeholder="Where to?"
-                                className="bg-transparent border-none outline-none text-white text-[13px] w-full placeholder:text-white/10"
-                            />
+                    <div className="space-y-6 relative z-10">
+                        {/* 1. Destination Section */}
+                        <div className={`group/field transition-all duration-300 ${isFocused === 'loc' ? 'scale-[1.02]' : ''}`}>
+                            <label className="text-[9px] uppercase tracking-[0.3em] text-gold font-bold mb-3 block">Location</label>
+                            <label className={`relative flex items-center gap-4 bg-white/5 rounded-[18px] p-4 border transition-all duration-300 cursor-text ${isFocused === 'loc' ? 'border-gold/50 bg-white/[0.08] shadow-[0_0_25px_rgba(201,151,58,0.15)]' : 'border-white/5'
+                                }`}>
+                                <div className={`p-2 rounded-xl transition-colors duration-300 ${isFocused === 'loc' ? 'bg-gold text-night' : 'bg-white/5 text-gold/60'}`}>
+                                    <MapPin size={18} strokeWidth={1.5} />
+                                </div>
+                                <div className="flex-1">
+                                    <input
+                                        type="text"
+                                        value={location}
+                                        onChange={(e) => setLocation(e.target.value)}
+                                        placeholder="Enter Destination"
+                                        onFocus={() => setIsFocused('loc')}
+                                        onBlur={() => setIsFocused(null)}
+                                        className="bg-transparent border-none outline-none text-white text-[15px] w-full font-medium placeholder:text-white/20"
+                                    />
+                                    <span className="text-[10px] text-white/30 font-medium block mt-0.5">Where are you heading?</span>
+                                </div>
+                            </label>
                         </div>
-                    </div>
 
-                    {/* Date Picker Grid */}
-                    <div className="grid grid-cols-2 gap-4">
-                        <div className="space-y-1.5 cursor-pointer group">
-                            <label className="text-[8px] uppercase tracking-[0.2em] text-white/30 font-bold ml-1">Check In</label>
-                            <div className="flex items-center justify-between border-b border-white/10 pb-2 group-hover:border-gold/30 transition-colors">
-                                <span className="text-white/40 text-[11px]">Add Date</span>
-                                <Calendar size={12} className="text-white/20" />
+                        {/* 2. Grid for Time and Options */}
+                        <div className="grid grid-cols-2 gap-5">
+                            {/* Dates Section */}
+                            <div className="space-y-3">
+                                <label className="text-[9px] uppercase tracking-[0.3em] text-white/40 font-bold ml-1">Schedule</label>
+                                <div className="relative group/input">
+                                    <input
+                                        type="date"
+                                        value={date}
+                                        onChange={(e) => setDate(e.target.value)}
+                                        className="absolute inset-0 opacity-0 cursor-pointer z-20"
+                                        id="date-input"
+                                    />
+                                    <div className="bg-white/5 border border-white/5 rounded-[22px] p-4 group-hover/input:bg-white/[0.08] group-hover/input:border-white/10 transition-all flex items-center justify-between relative z-10 pointer-events-none">
+                                        <div className="flex flex-col">
+                                            <span className={`text-[14px] font-semibold block ${date ? 'text-white' : 'text-white/40'}`}>
+                                                {date ? new Date(date).toLocaleDateString() : "Pick Dates"}
+                                            </span>
+                                            <span className="text-[10px] text-white/20 font-medium tracking-tight">Check-in / Out</span>
+                                        </div>
+                                        <Calendar size={18} className="text-white/20 group-hover/input:text-gold/50 transition-colors" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Guests Section */}
+                            <div className="space-y-3">
+                                <label className="text-[9px] uppercase tracking-[0.3em] text-white/40 font-bold ml-1">Travelers</label>
+                                <div className="bg-white/5 border border-white/5 rounded-[22px] p-4 flex items-center justify-between group/guests">
+                                    <div className="flex flex-col">
+                                        <div className="flex items-center gap-1">
+                                            <span className="text-white text-[14px] font-semibold w-6 text-center">{travelers.toString().padStart(2, '0')}</span>
+                                            <span className="text-white text-[14px] font-semibold">Pax</span>
+                                        </div>
+                                        <span className="text-[10px] text-white/20 font-medium tracking-tight">Adults, Kids</span>
+                                    </div>
+                                    <div className="flex flex-col gap-1">
+                                        <button
+                                            onClick={incrementTravelers}
+                                            className="p-1 rounded-md bg-white/5 hover:bg-gold hover:text-night transition-all"
+                                        >
+                                            <Plus size={10} />
+                                        </button>
+                                        <button
+                                            onClick={decrementTravelers}
+                                            className="p-1 rounded-md bg-white/5 hover:bg-gold hover:text-night transition-all"
+                                        >
+                                            <Minus size={10} />
+                                        </button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div className="space-y-1.5 cursor-pointer group">
-                            <label className="text-[8px] uppercase tracking-[0.2em] text-white/30 font-bold ml-1">Check Out</label>
-                            <div className="flex items-center justify-between border-b border-white/10 pb-2 group-hover:border-gold/30 transition-colors">
-                                <span className="text-white/40 text-[11px]">Add Date</span>
-                                <Calendar size={12} className="text-white/20" />
+
+                        {/* 3. Budget Section */}
+                        <div className="pt-2">
+                            <div className="flex justify-between items-center mb-5">
+                                <div className="flex items-center gap-2">
+                                    <SlidersHorizontal size={14} className="text-gold opacity-60" />
+                                    <span className="text-[9px] uppercase tracking-[0.3em] text-white/40 font-bold">Planned Budget</span>
+                                </div>
+                                <span className="font-display text-[16px] text-gold tracking-widest">${budget.toLocaleString()} <span className="text-[10px] text-white/20 font-sans tracking-normal opacity-50 italic">avg.</span></span>
+                            </div>
+                            <div className="px-1 relative group/slider">
+                                <input
+                                    type="range"
+                                    min="250"
+                                    max="5000"
+                                    step="50"
+                                    value={budget}
+                                    onChange={handleBudgetChange}
+                                    className="w-full absolute inset-0 opacity-0 cursor-pointer z-20"
+                                />
+                                <div className="h-[4px] bg-white/5 relative rounded-full overflow-hidden z-10">
+                                    <motion.div
+                                        className="absolute top-0 left-0 h-full bg-gradient-to-r from-gold/40 to-gold"
+                                        animate={{ width: `${((budget - 250) / 4750) * 100}%` }}
+                                        transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                                    />
+                                </div>
+                                <div className="flex justify-between mt-2">
+                                    <span className="text-[8px] text-white/20 font-bold tracking-widest">$250</span>
+                                    <span className="text-[8px] text-white/20 font-bold tracking-widest">$5000</span>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    {/* Guests */}
-                    <div className="space-y-1.5 cursor-pointer group">
-                        <label className="text-[8px] uppercase tracking-[0.2em] text-white/30 font-bold ml-1">Travelers</label>
-                        <div className="flex items-center justify-between border-b border-white/10 pb-2 group-hover:border-gold/30 transition-colors">
-                            <div className="flex items-center gap-2">
-                                <Users size={14} className="text-gold/60" />
-                                <span className="text-white/80 text-[12px] font-medium tracking-wide">2 Adults</span>
-                            </div>
-                            <ChevronDown size={12} className="text-white/20" />
+                        {/* 4. CTA Button */}
+                        <div className="relative pt-2">
+                            <motion.button
+                                className="w-full bg-gold py-5 rounded-[20px] shadow-[0_20px_40px_rgba(201,151,58,0.2)] flex items-center justify-center gap-3 group/btn relative overflow-hidden"
+                                whileHover={{ scale: 1.02, y: -2 }}
+                                whileTap={{ scale: 0.98 }}
+                            >
+                                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover/btn:translate-x-full transition-transform duration-1000" />
+                                <span className="text-night font-bold uppercase tracking-[0.4em] text-[11px] relative z-10">SEARCH EXPERIENCE</span>
+                                <div className="w-8 h-8 rounded-full bg-night/10 flex items-center justify-center relative z-10 group-hover/btn:bg-night/20 transition-colors">
+                                    <Search size={16} className="text-night" strokeWidth={2.5} />
+                                </div>
+                            </motion.button>
                         </div>
                     </div>
-
-                    {/* Compact Price Visual */}
-                    <div className="pt-2">
-                        <div className="flex justify-between items-center mb-3">
-                            <span className="text-[8px] uppercase tracking-[0.2em] text-white/30 font-bold">Budget</span>
-                            <span className="text-[10px] font-bold text-white">$ 250 - $ 5000</span>
-                        </div>
-                        <div className="h-[2px] bg-white/5 relative rounded-full">
-                            <div className="absolute top-0 left-[20%] right-[30%] h-full bg-gold/60" />
-                            <div className="absolute top-1/2 left-[20%] -translate-y-1/2 w-2 h-2 bg-white rounded-full border border-gold" />
-                            <div className="absolute top-1/2 right-[30%] -translate-y-1/2 w-2 h-2 bg-white rounded-full border border-gold" />
-                        </div>
-                    </div>
-                </div>
-
-                {/* SUBMIT BUTTON */}
-                <div className="mt-8 relative z-10">
-                    <motion.button
-                        className="w-full bg-gold py-4 rounded-xl shadow-lg flex items-center justify-center gap-3 group/btn"
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
-                    >
-                        <span className="text-night font-bold uppercase tracking-[0.3em] text-[10px]">SEARCH NOW</span>
-                        <Search size={14} className="text-night opacity-60" />
-                    </motion.button>
                 </div>
             </div>
         </motion.div>

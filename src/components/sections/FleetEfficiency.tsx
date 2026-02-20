@@ -1,12 +1,12 @@
 "use client";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { ArrowRight, CheckCircle2, Users, Shield, Zap } from "lucide-react";
+import { ArrowRight, CheckCircle2, Users, Shield, Zap, Sparkles } from "lucide-react";
 import Link from "next/link";
 
 export default function FleetEfficiency() {
     return (
-        <section className="min-h-screen flex items-center py-20 bg-white overflow-hidden">
+        <section className="snap-start flex items-center py-10 bg-white overflow-hidden">
             <div className="max-w-[1600px] mx-auto px-6 lg:px-12 w-full">
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
@@ -19,7 +19,7 @@ export default function FleetEfficiency() {
                     >
                         <div className="relative aspect-[16/10] rounded-[50px] overflow-hidden shadow-2xl z-10">
                             <Image
-                                src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=80"
+                                src="/assets/33seater.png"
                                 alt="33 Seater Premium Coach"
                                 fill
                                 className="object-cover transition-transform duration-1000 hover:scale-105"
@@ -55,7 +55,7 @@ export default function FleetEfficiency() {
                             Our diverse range of vehicles, from luxury sedans to 50-seater coaches, ensures we have the perfect solution for every requirement.
                         </p>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
                             <div className="flex items-start gap-4 p-6 bg-black/[0.02] border border-black/5 rounded-[24px] group hover:bg-white hover:shadow-xl transition-all">
                                 <div className="w-12 h-12 bg-gold rounded-xl flex items-center justify-center text-night">
                                     <Zap size={20} />
@@ -72,6 +72,15 @@ export default function FleetEfficiency() {
                                 <div>
                                     <h5 className="text-night font-bold text-[14px] uppercase tracking-wide mb-1">Ultra Secure</h5>
                                     <p className="text-black/40 text-[12px]">Highest safety standards.</p>
+                                </div>
+                            </div>
+                            <div className="flex items-start gap-4 p-6 bg-black/[0.02] border border-black/5 rounded-[24px] group hover:bg-white hover:shadow-xl transition-all">
+                                <div className="w-12 h-12 bg-gold rounded-xl flex items-center justify-center text-night">
+                                    <Sparkles size={20} />
+                                </div>
+                                <div>
+                                    <h5 className="text-night font-bold text-[14px] uppercase tracking-wide mb-1">Bespoke</h5>
+                                    <p className="text-black/40 text-[12px]">Tailored to your preference.</p>
                                 </div>
                             </div>
                         </div>

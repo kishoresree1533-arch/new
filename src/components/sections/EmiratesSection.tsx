@@ -9,43 +9,43 @@ const EMIRATES = [
         name: "Abu Dhabi",
         label: "The Capital City",
         quote: "Explore modern marvels and deep-rooted traditions.",
-        image: "https://images.unsplash.com/photo-1544085311-11a028465b03?auto=format&fit=crop&w=1000&q=80",
+        image: "/assets/abudhabi.jpg",
     },
     {
         name: "Dubai",
         label: "City of Gold",
         quote: "Iconic luxury and a futuristic skyline.",
-        image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1000&q=80",
+        image: "/assets/dubai.jpg",
     },
     {
         name: "Sharjah",
         label: "Culture & Arts",
         quote: "The cultural soul and heritage heart of the UAE.",
-        image: "https://images.unsplash.com/photo-1571988840298-3b5301d5109b?auto=format&fit=crop&w=1000&q=80",
+        image: "/assets/sharjah.jpg",
     },
     {
         name: "Ras Al Khaimah",
         label: "Adventure Peak",
         quote: "Rugged mountains and pristine coastlines.",
-        image: "https://images.unsplash.com/photo-1604608672516-f1b9f7e0a1d2?auto=format&fit=crop&w=1000&q=80",
+        image: "/assets/Ras_Al.jpg",
     },
     {
         name: "Fujairah",
         label: "Ocean Paradise",
         quote: "Mountain views and clinical deep-sea diving.",
-        image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1000&q=80",
+        image: "/assets/fujairah.jpg",
     },
     {
         name: "Ajman",
         label: "Coastal Charm",
         quote: "White sandy beaches and peaceful vibes.",
-        image: "https://images.unsplash.com/photo-1622325988574-8d4847fd3945?auto=format&fit=crop&w=1000&q=80",
+        image: "/assets/ajman.jpg",
     },
     {
         name: "Umm Al Quwain",
         label: "Serene Lagoon",
         quote: "Lush mangroves and tranquil escapes.",
-        image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1000&q=80", // Placeholder
+        image: "/assets/Umm_Al.jpg",
     }
 ];
 
@@ -61,7 +61,7 @@ export default function EmiratesSection() {
     };
 
     return (
-        <section className="h-screen flex flex-col justify-center py-10 bg-night relative overflow-hidden">
+        <section className="min-h-[80vh] flex flex-col justify-center py-20 bg-night relative overflow-hidden">
             <div className="max-w-[1600px] mx-auto px-6 lg:px-12 relative z-10 w-full">
 
                 <div className="flex flex-col md:flex-row justify-between items-end mb-10 gap-8">

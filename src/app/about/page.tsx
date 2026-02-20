@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import AboutContent from "@/components/pages/AboutContent";
+import CTASection from "@/components/sections/CTASection";
 
 export const metadata: Metadata = {
     title: "About Us | ATT Aerosafe Travel & Tourism",
@@ -23,6 +24,7 @@ export default function AboutPage() {
                 weatherCondition="Sunny"
             />
             <AboutContent />
+            <CTASection />
         </>
     );
 }

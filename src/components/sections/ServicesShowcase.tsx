@@ -33,7 +33,7 @@ const SOVEREIGN_SERVICES = [
         label: "PERSONALIZED EXCELLENCE",
         desc: "Beyond reservations. We handle everything from elite event curation to personal lifestyle management with utmost discretion.",
         icon: <Crown size={24} />,
-        image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=2000",
+        image: "/assets/Jumeirah.jpg",
     },
     {
         id: "02",
@@ -41,7 +41,7 @@ const SOVEREIGN_SERVICES = [
         label: "UNCHARTED EXPEDITIONS",
         desc: "Uncharted luxury. Experience the Emirates hidden treasures in absolute privacy with expert local curators.",
         icon: <Map size={24} />,
-        image: "https://images.unsplash.com/photo-1582653280643-e7707f0f6244?q=80&w=2000",
+        image: "/assets/heritage_villlage.jpg",
     },
     {
         id: "03",
@@ -49,7 +49,7 @@ const SOVEREIGN_SERVICES = [
         label: "RED CARPET ACCESS",
         desc: "Red-carpet orchestration for the most high-profile gatherings. We turn visions into legendary reality.",
         icon: <Ticket size={24} />,
-        image: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?q=80&w=2000",
+        image: "/assets/Museum of the Future.jpg",
     }
 ];
 
@@ -57,15 +57,16 @@ export default function ServicesShowcase() {
     const containerRef = useRef(null);
     const { scrollYProgress } = useScroll({
         target: containerRef,
-        offset: ["start end", "end start"]
+        offset: ["start end", "end start"],
+        layoutEffect: false
     });
 
     const y = useTransform(scrollYProgress, [0, 1], [0, -100]);
 
     return (
-        <div className="bg-[#050505]">
+        <div ref={containerRef} className="bg-[#050505]">
             {/* ─── THE BLUEPRINT SECTION ─── */}
-            <section className="min-h-screen snap-start flex items-center py-20 relative overflow-hidden">
+            <section className="snap-start flex items-center py-10 relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
                     <div className="absolute top-[10%] left-[-10%] w-[500px] h-[500px] bg-gold/5 blur-[150px] rounded-full" />
                 </div>
@@ -91,9 +92,14 @@ export default function ServicesShowcase() {
                             </h2>
 
                             <div className="space-y-10 max-w-xl">
-                                <p className="text-white/40 text-lg leading-relaxed font-light">
-                                    We are more than an agency. We are curators of time. Every itinerary is a masterpiece of logistics and luxury.
-                                </p>
+                                <div className="space-y-4">
+                                    <p className="text-white/40 text-lg leading-relaxed font-light">
+                                        We are more than an agency. We are curators of time. Every itinerary is a masterpiece of logistics and luxury, tailored to your exact specifications.
+                                    </p>
+                                    <p className="text-gold italic font-serif text-xl border-l-2 border-gold/30 pl-4 py-1">
+                                        Luxury Resort &quot;Where strategy meets serendipity.&quot;
+                                    </p>
+                                </div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                                     {BLUEPRINT_FEATURES.map((feat) => (
@@ -113,7 +119,7 @@ export default function ServicesShowcase() {
                                 whileTap={{ scale: 0.95 }}
                                 className="mt-12 px-10 py-4 bg-white text-night font-bold uppercase text-[10px] tracking-[0.4em] rounded-full hover:bg-gold transition-colors flex items-center gap-3 group"
                             >
-                                Explore Philosophy <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                                Discover More Aero Flight <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
                             </motion.button>
                         </motion.div>
 
@@ -123,7 +129,7 @@ export default function ServicesShowcase() {
                                 className="absolute top-0 right-0 w-[85%] h-[90%] rounded-[50px] overflow-hidden border border-white/10 shadow-2xl"
                             >
                                 <Image
-                                    src="https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=1200&q=80"
+                                    src="/assets/grand.jpg"
                                     alt="Luxury Resort"
                                     fill
                                     className="object-cover"
@@ -143,7 +149,7 @@ export default function ServicesShowcase() {
                                 className="absolute bottom-10 left-0 w-[50%] h-[35%] rounded-[30px] overflow-hidden border border-white/20 shadow-2xl z-20 backdrop-blur-md"
                             >
                                 <Image
-                                    src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=80"
+                                    src="/assets/flight.png"
                                     alt="Private Flight"
                                     fill
                                     className="object-cover"
@@ -161,7 +167,7 @@ export default function ServicesShowcase() {
             </section>
 
             {/* ─── THE SOVEREIGN COLLECTION SECTION ─── */}
-            <section className="min-h-screen snap-start flex items-center py-20 relative overflow-hidden border-t border-white/5">
+            <section className="snap-start flex items-center py-10 relative overflow-hidden border-t border-white/5">
                 <div className="absolute bottom-0 right-0 w-full h-full pointer-events-none">
                     <div className="absolute bottom-[10%] right-[-10%] w-[500px] h-[500px] bg-gold/5 blur-[150px] rounded-full" />
                 </div>
@@ -257,7 +263,7 @@ export default function ServicesShowcase() {
 
                                         <div className="pt-4">
                                             <button className="flex items-center gap-3 text-white font-bold text-[9px] uppercase tracking-[0.4em] group/btn">
-                                                <span className="group-hover:text-gold transition-colors">INQUIRE</span>
+                                                <span className="group-hover:text-gold transition-colors">INQUIRE PRIVATELY</span>
                                                 <div className="w-7 h-7 rounded-full border border-white/10 flex items-center justify-center group-hover/btn:border-gold group-hover/btn:bg-gold group-hover/btn:text-night transition-all duration-500">
                                                     <ArrowUpRight size={12} />
                                                 </div>

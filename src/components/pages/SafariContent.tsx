@@ -13,7 +13,6 @@ export default function SafariContent() {
                 </div>
             </div>
             <DesertSafariSection />
-            <CTASection />
         </>
     );
 }

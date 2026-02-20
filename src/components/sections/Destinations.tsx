@@ -6,37 +6,39 @@ import Image from "next/image";
 const TOURS = [
     {
         id: 1,
-        title: "Jaya Wijaya Mountain",
-        location: "Indonesia",
-        price: "456.80",
-        rating: 5.5,
-        image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=800",
-        features: ["Including Accommodation", "Free Professional Guide Tour", "3 Days 2 Nights Trip"],
+        title: "Dubai Grand Experience",
+        location: "Dubai",
+        price: "1,250",
+        rating: 5.0,
+        image: "/assets/Dubai Grand.jpg",
+        features: ["Luxury Chauffeur Transfer", "Burj Khalifa VIP Access", "Desert Twilight Dinner"],
         isFeatured: true
     },
     {
         id: 2,
-        title: "Fuji Mountain",
-        location: "Japan",
-        price: "456.80",
-        rating: 5.5,
-        image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=800",
+        title: "Emirates Duo Discovery",
+        location: "Dubai & Abu Dhabi",
+        price: "2,400",
+        rating: 4.9,
+        image: "/assets/Emirates Duo.jpg",
+        features: ["Sheikh Zayed Mosque Visit", "Louvre Abu Dhabi Ticket", "Private Guide Tour"],
         isFeatured: false
     },
     {
         id: 3,
-        title: "Kilimanjaro",
-        location: "Africa",
-        price: "456.80",
-        rating: 5.5,
-        image: "https://images.unsplash.com/photo-1589192133850-d9b3c46e3be2?q=80&w=800",
+        title: "Sharjah Cultural Capital",
+        location: "Sharjah",
+        price: "850",
+        rating: 4.8,
+        image: "/assets/Sharjah Cultural Capital.jpg",
+        features: ["Museum of Islamic Civilization", "Souq Al Jubail Tour", "Cultural Heritage Lunch"],
         isFeatured: false
     }
 ];
 
 export default function Destinations() {
     return (
-        <section className="min-h-screen snap-start flex items-center py-20 bg-white relative overflow-hidden">
+        <section className="snap-start flex items-center py-10 bg-white relative overflow-hidden">
             <div className="max-w-[1600px] mx-auto px-6 lg:px-12 w-full">
 
                 {/* ─── HEADER AREA ─── */}
@@ -66,10 +68,10 @@ export default function Destinations() {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: idx * 0.1, duration: 0.8 }}
-                                className="bg-white border border-black/5 rounded-[40px] p-4 group transition-all duration-500 hover:shadow-[0_40px_100px_rgba(0,0,0,0.05)]"
+                                className="bg-white border border-black/5 rounded-[40px] p-4 group transition-all duration-500 hover:shadow-[0_40px_100px_rgba(0,0,0,0.05)] flex flex-col"
                             >
                                 {/* Image Container */}
-                                <div className="relative aspect-[4/3] rounded-[32px] overflow-hidden mb-8">
+                                <div className="relative aspect-[4/3] rounded-[32px] overflow-hidden mb-8 flex-shrink-0">
                                     <Image
                                         src={tour.image}
                                         alt={tour.title}
@@ -84,18 +86,20 @@ export default function Destinations() {
                                 </div>
 
                                 {/* Content */}
-                                <div className="px-4 pb-4">
-                                    <div className="flex justify-between items-start mb-2">
-                                        <h3 className="text-night font-bold text-xl tracking-tight leading-tight max-w-[70%]">
-                                            {tour.title}
-                                        </h3>
-                                        <div className="flex items-center gap-1.5 pt-1">
-                                            <Star size={14} className="text-gold fill-gold" />
-                                            <span className="text-night/40 text-sm font-bold">{tour.rating}</span>
+                                <div className="px-4 pb-4 flex-1 flex flex-col">
+                                    <div className="mb-4">
+                                        <div className="flex justify-between items-start mb-2">
+                                            <h3 className="text-night font-bold text-xl tracking-tight leading-tight max-w-[70%]">
+                                                {tour.title}
+                                            </h3>
+                                            <div className="flex items-center gap-1.5 pt-1">
+                                                <Star size={14} className="text-gold fill-gold" />
+                                                <span className="text-night/40 text-sm font-bold">{tour.rating}</span>
+                                            </div>
                                         </div>
-                                    </div>
 
-                                    <p className="text-night font-black text-lg mb-6">${tour.price}</p>
+                                        <p className="text-night font-black text-lg">${tour.price}</p>
+                                    </div>
 
                                     {/* Features (conditional for look or only on first one like image) */}
                                     {tour.features && (
@@ -111,7 +115,7 @@ export default function Destinations() {
                                         </div>
                                     )}
 
-                                    <div className="flex justify-end">
+                                    <div className="mt-auto flex justify-end">
                                         <button className="bg-night px-8 py-3 rounded-2xl text-white text-[10px] font-black tracking-widest uppercase hover:bg-gold hover:text-night transition-all duration-300">
                                             Booking
                                         </button>
@@ -130,7 +134,7 @@ export default function Destinations() {
                             className="relative w-full aspect-square rounded-[40px] overflow-hidden group cursor-pointer"
                         >
                             <Image
-                                src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=800"
+                                src="/assets/Desert Romance.jpg"
                                 alt="Next"
                                 fill
                                 className="object-cover grayscale group-hover:grayscale-0 transition-all duration-1000"

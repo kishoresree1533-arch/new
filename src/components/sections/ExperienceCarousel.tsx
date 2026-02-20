@@ -7,43 +7,51 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 const EXPERIENCES = [
     {
         id: 1,
-        title: "SAHARA DESERT",
-        location: "MOROCCO",
-        subtitle: "The golden silence of the dunes",
-        tag: "#NORTH_AFRICA",
-        image: "https://images.unsplash.com/photo-1509059852496-f3822ae057bf?q=80&w=2000",
+        title: "Our Package",
+        location: "GLOBAL",
+        subtitle: "Curated experiences for every traveler.",
+        tag: "#EXCELLENCE",
+        image: "/assets/Dubai Essential.jpg",
     },
     {
         id: 2,
-        title: "ALPS MOUNTAINS",
-        location: "SWITZERLAND",
-        subtitle: "Purity above the clouds",
-        tag: "#EUROPE",
-        image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2000",
+        title: "International Tours",
+        location: "WORLDWIDE",
+        subtitle: "World-class escapes, curated for you.",
+        tag: "#EXPLORE",
+        image: "/assets/trip_greece.png",
     },
     {
         id: 3,
-        title: "MACHU PICCHU",
-        location: "PERU",
-        subtitle: "Adventure is never far away",
-        tag: "#SOUTH_AMERICA",
-        image: "https://images.unsplash.com/photo-1587590227264-07202396b246?q=80&w=2000",
+        title: "UAE Tours",
+        location: "HERITAGE",
+        subtitle: "Authentic journeys through heritage.",
+        tag: "#TRADITION",
+        image: "/assets/emirates.jpg",
     },
     {
         id: 4,
-        title: "BALI SHORES",
-        location: "INDONESIA",
-        subtitle: "The island of the gods",
-        tag: "#ASIA_PACIFIC",
-        image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=2000",
+        title: "Desert Safari",
+        location: "DUBAI",
+        subtitle: "The golden silence of the dunes.",
+        tag: "#ADVENTURE",
+        image: "/assets/desert-safari-card.jpg",
     },
     {
         id: 5,
-        title: "FJORD LANDS",
-        location: "NORWAY",
-        subtitle: "Where deep blue meets steep green",
-        tag: "#SCANDINAVIA",
-        image: "https://images.unsplash.com/photo-1520106212299-d99c443e4568?q=80&w=2000",
+        title: "Luxury Fleet",
+        location: "COMFORT",
+        subtitle: "Travel in style and comfort.",
+        tag: "#PREMIUM",
+        image: "/assets/fleet.jpg",
+    },
+    {
+        id: 6,
+        title: "Visa Service",
+        location: "ACCESS",
+        subtitle: "Seamless documentation, global access.",
+        tag: "#SERVICE",
+        image: "/assets/visa.jpg",
     }
 ];
 
@@ -57,6 +65,15 @@ export default function ExperienceCarousel() {
     const prev = () => {
         setActiveIndex((prev) => (prev - 1 + EXPERIENCES.length) % EXPERIENCES.length);
     };
+
+    // ─── AUTO PLAY LOGIC ───
+    useEffect(() => {
+        const interval = setInterval(() => {
+            next();
+        }, 2000); // 2 seconds
+
+        return () => clearInterval(interval);
+    }, [activeIndex]); // Reset interval whenever index changes (manual or auto)
 
     // Calculate position and style based on index relative to activeIndex
     const getCardStyle = (index: number) => {
@@ -98,7 +115,14 @@ export default function ExperienceCarousel() {
     };
 
     return (
-        <section className="h-screen bg-[#050505] overflow-hidden relative flex items-center justify-center px-6">
+        <section className="min-h-[80vh] bg-[#050505] overflow-hidden relative flex flex-col items-center justify-center px-6 py-20">
+            {/* Header */}
+            <div className="text-center mb-16 relative z-10">
+                <span className="text-gold font-bold text-[10px] tracking-[0.5em] uppercase block mb-4">Wonderful Place For You</span>
+                <h2 className="text-white text-4xl md:text-6xl font-black uppercase tracking-tighter">
+                    Explore <span className="text-gold">By Category.</span>
+                </h2>
+            </div>
 
             {/* ─── DYNAMIC BLURRED BACKGROUND ─── */}
             <AnimatePresence mode="wait">
@@ -163,18 +187,6 @@ export default function ExperienceCarousel() {
                                         exit={{ opacity: 0 }}
                                         className="absolute inset-0 flex flex-col p-12 pointer-events-none"
                                     >
-                                        {/* Tag Top Right */}
-                                        <motion.div
-                                            initial={{ opacity: 0, x: 20 }}
-                                            animate={{ opacity: 1, x: 0 }}
-                                            transition={{ delay: 0.4, duration: 0.6 }}
-                                            className="self-end"
-                                        >
-                                            <span className="text-white text-[10px] font-bold tracking-[0.4em] uppercase opacity-70">
-                                                {exp.tag}
-                                            </span>
-                                        </motion.div>
-
                                         {/* Main Content Bottom */}
                                         <div className="mt-auto">
                                             <motion.div
@@ -183,16 +195,8 @@ export default function ExperienceCarousel() {
                                                 transition={{ delay: 0.3, duration: 0.8 }}
                                             >
                                                 <h2 className="text-white font-black text-4xl leading-[1.1] tracking-tight uppercase mb-4">
-                                                    {exp.title} <br />
-                                                    <div className="flex items-center gap-4 mt-2">
-                                                        <div className="w-12 h-[1.5px] bg-white/40" />
-                                                        <span className="font-medium tracking-widest">{exp.location}</span>
-                                                    </div>
+                                                    {exp.title}
                                                 </h2>
-
-                                                <p className="text-white/60 text-sm font-medium tracking-[0.1em] uppercase mb-2">
-                                                    {exp.subtitle}
-                                                </p>
                                             </motion.div>
                                         </div>
                                     </motion.div>

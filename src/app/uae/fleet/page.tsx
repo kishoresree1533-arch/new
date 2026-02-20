@@ -1,5 +1,6 @@
 import HeroSection from "@/components/hero/HeroSection";
 import FleetContent from "@/components/pages/FleetContent";
+import CTASection from "@/components/sections/CTASection";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -21,6 +22,7 @@ export default function FleetPage() {
                 weatherCondition="Clear"
             />
             <FleetContent />
+            <CTASection />
         </>
     );
 }

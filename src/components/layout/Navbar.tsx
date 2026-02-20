@@ -69,7 +69,8 @@ export default function Navbar() {
                             alt="ATT Aerosafe Logo"
                             width={160}
                             height={50}
-                            className="h-auto w-[120px] md:w-[150px] brightness-0 invert"
+                            style={{ height: "auto" }}
+                            className="h-auto w-[120px] md:w-[150px] brightness-0 invert object-contain"
                             priority
                         />
                     </Link>
@@ -87,6 +88,7 @@ export default function Navbar() {
                                         ref={dropdownRef}
                                     >
                                         <button
+                                            suppressHydrationWarning
                                             className={`flex items-center gap-1.5 transition-all duration-300 hover:text-gold ${pathname.startsWith("/uae") ? "text-gold" : "text-white/90"
                                                 }`}
                                         >
@@ -147,6 +149,7 @@ export default function Navbar() {
 
                         {/* Mobile Toggle */}
                         <button
+                            suppressHydrationWarning
                             className="lg:hidden text-white ml-2"
                             onClick={() => setMobileOpen(!mobileOpen)}
                         >

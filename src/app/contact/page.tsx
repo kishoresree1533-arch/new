@@ -1,5 +1,6 @@
 import HeroSection from "@/components/hero/HeroSection";
 import ContactContent from "@/components/pages/ContactContent";
+import CTASection from "@/components/sections/CTASection";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -21,6 +22,7 @@ export default function ContactPage() {
                 weatherCondition="Clear"
             />
             <ContactContent />
+            <CTASection />
         </>
     );
 }

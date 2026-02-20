@@ -84,30 +84,10 @@ export default function Footer() {
                             Aerosafe Travel & Tourism L.L.C is your trusted partner for seamless travel experiences. From bespoke tours to luxury packages, we craft journeys that redefine comfort and adventure.
                         </p>
 
-                        <div className="space-y-6">
-                            <div className="flex items-center gap-6 group cursor-pointer">
-                                <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-night transition-all">
-                                    <Phone size={20} />
-                                </div>
-                                <div>
-                                    <p className="text-white/20 text-[10px] uppercase tracking-widest font-bold mb-1">Phone number</p>
-                                    <p className="text-white font-sans text-xl font-bold">+971 55 355 0933</p>
-                                </div>
-                            </div>
-                            <div className="flex items-center gap-6 group cursor-pointer">
-                                <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-night transition-all">
-                                    <Mail size={20} />
-                                </div>
-                                <div>
-                                    <p className="text-white/20 text-[10px] uppercase tracking-widest font-bold mb-1">Email Address</p>
-                                    <p className="text-white font-sans text-xl font-bold">info@aerosafe.com</p>
-                                </div>
-                            </div>
-                        </div>
                     </div>
 
                     {/* Navigation Columns */}
-                    <div className="lg:col-span-7 grid grid-cols-2 md:grid-cols-3 gap-12">
+                    <div className="lg:col-span-7 grid grid-cols-2 md:grid-cols-4 gap-12">
                         <div>
                             <h4 className="text-white font-bold text-[13px] uppercase tracking-[0.3em] mb-10 flex items-center gap-3">
                                 <div className="w-1 h-6 bg-gold rounded-full" /> Experience
@@ -150,6 +130,25 @@ export default function Footer() {
                                 ))}
                             </ul>
                         </div>
+                        <div>
+                            <h4 className="text-white font-bold text-[13px] uppercase tracking-[0.3em] mb-10 flex items-center gap-3">
+                                <div className="w-1 h-6 bg-gold rounded-full" /> Contact
+                            </h4>
+                            <div className="space-y-6">
+                                <div className="group cursor-pointer">
+                                    <p className="text-white/20 text-[10px] uppercase tracking-widest font-bold mb-2">Phone</p>
+                                    <p className="text-white font-sans text-[15px] font-bold hover:text-gold transition-colors">+971 55 355 0933</p>
+                                </div>
+                                <div className="group cursor-pointer">
+                                    <p className="text-white/20 text-[10px] uppercase tracking-widest font-bold mb-2">Email</p>
+                                    <p className="text-white font-sans text-[15px] font-bold hover:text-gold transition-colors underline decoration-gold/20 underline-offset-4">info@aerosafe.com</p>
+                                </div>
+                                <div className="group cursor-pointer">
+                                    <p className="text-white/20 text-[10px] uppercase tracking-widest font-bold mb-2">Service</p>
+                                    <p className="text-white/40 text-[13px]">24/7 Availability</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -181,11 +180,7 @@ export default function Footer() {
 
                 {/* ─── BOTTOM SECTION: RECOGNITION & COPYRIGHT ─── */}
                 <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-12">
-                    <div className="flex gap-12 grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all duration-700">
-                        {/* Partner Logos placeholders */}
-                        <div className="h-8 w-24 bg-white/10 rounded flex items-center justify-center text-[8px] text-white">FIRST DREAM DESTINATIONS</div>
-                        <div className="h-8 w-24 bg-white/10 rounded flex items-center justify-center text-[8px] text-white">GLOBAL NETWORK</div>
-                    </div>
+                    <div className="hidden md:block" /> {/* Space filler or removed section */}
 
                     <div className="flex flex-col md:items-end">
                         <div className="flex gap-8 mb-4">

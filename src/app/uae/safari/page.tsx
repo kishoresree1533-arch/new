@@ -1,5 +1,6 @@
 import HeroSection from "@/components/hero/HeroSection";
-import SafariContent from "@/components/pages/SafariContent";
+import SafariMaster from "@/components/pages/SafariMaster";
+import CTASection from "@/components/sections/CTASection";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -11,16 +12,17 @@ export default function DesertSafariPage() {
     return (
         <>
             <HeroSection
-                titleSmall="ARABIAN"
+                titleSmall="THE SOUL OF SANDS"
                 titleLarge="DESERT SAFARI"
-                subtitle="Plunge into the heart of the Arabian desert — golden dunes, camel caravans, and starlit nights await."
-                backgroundImage="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=2000&q=90"
+                subtitle="Experience the raw beauty of the Arabian desert — where high-speed dunes meet the absolute stillness of a starlit night."
+                backgroundImage="https://images.unsplash.com/photo-1542401886-65d6c60db27b?auto=format&fit=crop&w=2000&q=90"
                 searchType="tours"
                 city="Dubai"
-                weatherTemp={32}
-                weatherCondition="Hot & Sunny"
+                weatherTemp={34}
+                weatherCondition="Golden Hour"
             />
-            <SafariContent />
+            <SafariMaster />
+            <CTASection />
         </>
     );
 }

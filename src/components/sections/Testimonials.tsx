@@ -6,11 +6,11 @@ import Image from "next/image";
 const TESTIMONIALS = [
     {
         id: 1,
-        quote: "Aerosafe transformed our corporate transportation needs. Their fleet is immaculate, drivers are highly professional, and the service is consistently reliable.",
+        content: "Aerosafe transformed our corporate transportation needs. Their fleet is immaculate, drivers are highly professional, and the service is consistently reliable. We've never experienced any delays or issues. Highly recommended for premium business travel.",
         author: "Sarah Mitchell",
-        role: "Head of Logistics",
-        location: "Dubai",
-        image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80",
+        role: "Director of Operations",
+        location: "Dubai, UAE",
+        image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=400",
         size: "large"
     },
     {
@@ -44,7 +44,7 @@ const TESTIMONIALS = [
 
 export default function Testimonials() {
     return (
-        <section className="min-h-screen snap-start flex items-center py-20 bg-[#050505] relative overflow-hidden">
+        <section className="snap-start flex items-center py-10 bg-[#050505] relative overflow-hidden">
 
             {/* ─── BACKGROUND GLOWS ─── */}
             <div className="absolute top-[20%] left-[-10%] w-[600px] h-[600px] bg-gold/5 blur-[120px] rounded-full pointer-events-none" />

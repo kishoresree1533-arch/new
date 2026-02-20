@@ -4,6 +4,17 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer utilities {
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
 /* ─── CSS Variables ─────────────────────────────────── */
 :root {
   --gold: #C9973A;
@@ -21,12 +32,9 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  scroll-behavior: smooth;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html {}
 
 body {
   background-color: var(--night);
@@ -41,9 +49,11 @@ body {
 ::-webkit-scrollbar {
   width: 5px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--night);
 }
+
 ::-webkit-scrollbar-thumb {
   background: var(--gold);
   border-radius: 3px;
@@ -56,9 +66,17 @@ body {
 }
 
 /* ─── Typography helpers ─────────────────────────────── */
-.font-display   { font-family: 'Bebas Neue', 'Oswald', sans-serif; }
-.font-condensed { font-family: 'Barlow Condensed', 'Oswald', sans-serif; }
-.font-nav       { font-family: 'Oswald', sans-serif; }
+.font-display {
+  font-family: 'Bebas Neue', 'Oswald', sans-serif;
+}
+
+.font-condensed {
+  font-family: 'Barlow Condensed', 'Oswald', sans-serif;
+}
+
+.font-nav {
+  font-family: 'Oswald', sans-serif;
+}
 
 /* ─── Hero Section (image reference replica) ─────────── */
 .hero-section {
@@ -75,12 +93,10 @@ body {
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to right,
-    rgba(8, 10, 15, 0.80) 0%,
-    rgba(8, 10, 15, 0.45) 50%,
-    rgba(8, 10, 15, 0.15) 100%
-  );
+  background: linear-gradient(to right,
+      rgba(8, 10, 15, 0.80) 0%,
+      rgba(8, 10, 15, 0.45) 50%,
+      rgba(8, 10, 15, 0.15) 100%);
   z-index: 1;
 }
 
@@ -91,7 +107,7 @@ body {
   left: 0;
   right: 0;
   height: 220px;
-  background: linear-gradient(to top, rgba(8,10,15,1) 0%, rgba(8,10,15,0) 100%);
+  background: linear-gradient(to top, rgba(8, 10, 15, 1) 0%, rgba(8, 10, 15, 0) 100%);
   z-index: 2;
 }
 
@@ -122,13 +138,13 @@ body {
   text-transform: uppercase;
   /* identical to reference: heavy dark multi-layer shadow for depth */
   text-shadow:
-    0 6px 0 rgba(0,0,0,0.5),
-    0 12px 0 rgba(0,0,0,0.4),
-    0 18px 0 rgba(0,0,0,0.3),
-    0 24px 0 rgba(0,0,0,0.2),
-    0 30px 0 rgba(0,0,0,0.1),
-    0 0 80px rgba(245,166,35,0.25),
-    0 0 160px rgba(245,166,35,0.12);
+    0 6px 0 rgba(0, 0, 0, 0.5),
+    0 12px 0 rgba(0, 0, 0, 0.4),
+    0 18px 0 rgba(0, 0, 0, 0.3),
+    0 24px 0 rgba(0, 0, 0, 0.2),
+    0 30px 0 rgba(0, 0, 0, 0.1),
+    0 0 80px rgba(245, 166, 35, 0.25),
+    0 0 160px rgba(245, 166, 35, 0.12);
   user-select: none;
 }
 
@@ -139,7 +155,7 @@ body {
   text-transform: uppercase;
   color: #FFFFFF;
   font-weight: 300;
-  text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
 }
 
 /* ─── Top navigation bar (exactly like reference) ────── */
@@ -157,7 +173,7 @@ body {
   font-weight: 400;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.85);
+  color: rgba(255, 255, 255, 0.85);
   transition: color 0.25s ease;
   position: relative;
   padding-bottom: 2px;
@@ -207,7 +223,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(255,255,255,0.6);
+  color: rgba(255, 255, 255, 0.6);
   border-radius: 4px;
   transition: all 0.25s ease;
   cursor: pointer;
@@ -245,8 +261,8 @@ body {
 
 .search-input {
   width: 100%;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 6px;
   padding: 8px 12px;
   color: #fff;
@@ -256,8 +272,13 @@ body {
   transition: border-color 0.2s;
 }
 
-.search-input::placeholder { color: rgba(255,255,255,0.4); }
-.search-input:focus { border-color: rgba(201,151,58,0.5); }
+.search-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.search-input:focus {
+  border-color: rgba(201, 151, 58, 0.5);
+}
 
 .search-btn {
   width: 100%;
@@ -278,14 +299,14 @@ body {
 
 .search-btn:hover {
   background: linear-gradient(135deg, #FFB830 0%, #E8A820 100%);
-  box-shadow: 0 4px 20px rgba(201,151,58,0.5);
+  box-shadow: 0 4px 20px rgba(201, 151, 58, 0.5);
 }
 
 /* ─── Weather widget (top-right, like reference) ─────── */
 .weather-widget {
   font-family: 'Barlow Condensed', sans-serif;
   font-size: 13px;
-  color: rgba(255,255,255,0.85);
+  color: rgba(255, 255, 255, 0.85);
   text-align: right;
   line-height: 1.4;
 }
@@ -295,7 +316,7 @@ body {
   -webkit-appearance: none;
   width: 100%;
   height: 3px;
-  background: linear-gradient(to right, var(--gold) 0%, rgba(255,255,255,0.15) 0%);
+  background: linear-gradient(to right, var(--gold) 0%, rgba(255, 255, 255, 0.15) 0%);
   border-radius: 2px;
   outline: none;
 }
@@ -307,7 +328,7 @@ body {
   border-radius: 50%;
   background: var(--gold);
   cursor: pointer;
-  box-shadow: 0 0 8px rgba(201,151,58,0.6);
+  box-shadow: 0 0 8px rgba(201, 151, 58, 0.6);
 }
 
 /* ─── Section headings ───────────────────────────────── */
@@ -331,7 +352,7 @@ body {
 .section-subtitle {
   font-family: 'Inter', sans-serif;
   font-size: 15px;
-  color: rgba(255,255,255,0.55);
+  color: rgba(255, 255, 255, 0.55);
   line-height: 1.7;
   max-width: 550px;
 }
@@ -358,7 +379,7 @@ body {
 
 .btn-gold:hover {
   background: linear-gradient(135deg, #FFB830 0%, #E8A820 100%);
-  box-shadow: 0 6px 30px rgba(201,151,58,0.55);
+  box-shadow: 0 6px 30px rgba(201, 151, 58, 0.55);
   transform: translateY(-2px);
 }
 
@@ -382,9 +403,9 @@ body {
 }
 
 .btn-outline-gold:hover {
-  background: rgba(201,151,58,0.12);
+  background: rgba(201, 151, 58, 0.12);
   border-color: var(--gold-light);
-  box-shadow: 0 6px 30px rgba(201,151,58,0.25);
+  box-shadow: 0 6px 30px rgba(201, 151, 58, 0.25);
   transform: translateY(-2px);
 }
 
@@ -419,12 +440,12 @@ body {
 .tour-card-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(8,10,15,0.95) 0%, rgba(8,10,15,0.3) 50%, transparent 100%);
+  background: linear-gradient(to top, rgba(8, 10, 15, 0.95) 0%, rgba(8, 10, 15, 0.3) 50%, transparent 100%);
   transition: background 0.4s;
 }
 
 .tour-card:hover .tour-card-overlay {
-  background: linear-gradient(to top, rgba(8,10,15,0.97) 0%, rgba(8,10,15,0.5) 60%, rgba(8,10,15,0.1) 100%);
+  background: linear-gradient(to top, rgba(8, 10, 15, 0.97) 0%, rgba(8, 10, 15, 0.5) 60%, rgba(8, 10, 15, 0.1) 100%);
 }
 
 /* ─── Marquee ticker ─────────────────────────────────── */
@@ -460,11 +481,11 @@ body {
   transform: translateX(-50%);
   background: rgba(8, 10, 15, 0.95);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(201,151,58,0.2);
+  border: 1px solid rgba(201, 151, 58, 0.2);
   border-radius: 10px;
   min-width: 180px;
   overflow: hidden;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
   z-index: 100;
 }
 
@@ -473,19 +494,19 @@ body {
   font-size: 13px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.78);
+  color: rgba(255, 255, 255, 0.78);
   padding: 11px 18px;
   display: flex;
   align-items: center;
   gap: 10px;
   transition: all 0.2s;
-  border-bottom: 1px solid rgba(255,255,255,0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
   cursor: pointer;
   text-decoration: none;
 }
 
 .nav-dropdown-item:hover {
-  background: rgba(201,151,58,0.1);
+  background: rgba(201, 151, 58, 0.1);
   color: var(--gold-light);
   padding-left: 24px;
 }
@@ -501,11 +522,25 @@ body {
 }
 
 /* ─── Utility ────────────────────────────────────────── */
-.text-gold     { color: var(--gold); }
-.text-gold-light { color: var(--gold-light); }
-.border-gold   { border-color: var(--gold); }
-.bg-night      { background: var(--night); }
-.bg-night-800  { background: var(--night-800); }
+.text-gold {
+  color: var(--gold);
+}
+
+.text-gold-light {
+  color: var(--gold-light);
+}
+
+.border-gold {
+  border-color: var(--gold);
+}
+
+.bg-night {
+  background: var(--night);
+}
+
+.bg-night-800 {
+  background: var(--night-800);
+}
 
 .divider-gold {
   width: 60px;
@@ -543,13 +578,23 @@ body {
 
 /* ─── Responsive ─────────────────────────────────────── */
 @media (max-width: 1024px) {
-  .search-widget { width: 280px; }
-  .sidebar-panel { display: none; }
+  .search-widget {
+    width: 280px;
+  }
+
+  .sidebar-panel {
+    display: none;
+  }
 }
 
 @media (max-width: 768px) {
-  .search-widget { display: none; }
-  .hero-giant-title { font-size: clamp(70px, 22vw, 130px); }
+  .search-widget {
+    display: none;
+  }
+
+  .hero-giant-title {
+    font-size: clamp(70px, 22vw, 130px);
+  }
 }
 
 /* ─── Noise texture overlay ──────────────────────────── */
@@ -566,7 +611,7 @@ body {
 
 /* ─── Swiper overrides ───────────────────────────────── */
 .swiper-pagination-bullet {
-  background: rgba(255,255,255,0.4) !important;
+  background: rgba(255, 255, 255, 0.4) !important;
   width: 8px !important;
   height: 8px !important;
 }

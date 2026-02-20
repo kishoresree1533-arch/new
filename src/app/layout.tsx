@@ -21,12 +21,15 @@ export const metadata: Metadata = {
     },
 };
 
+import LoadingScreen from "@/components/layout/LoadingScreen";
+
 export default function RootLayout({
     children,
 }: Readonly<{ children: React.ReactNode }>) {
     return (
-        <html lang="en">
+        <html lang="en" suppressHydrationWarning>
             <body className="antialiased">
+                <LoadingScreen />
                 <SmoothScroll />
                 <Toaster position="top-center" />
                 <Navbar />
