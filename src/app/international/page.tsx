@@ -12,14 +12,14 @@ export default function InternationalPage() {
     return (
         <>
             <HeroSection
-                titleSmall="EXPLORE"
-                titleLarge="THE WORLD"
-                subtitle="Beyond the UAE — extraordinary international journeys crafted for the discerning traveler."
-                backgroundImage="https://images.unsplash.com/photo-1488085061387-422e29b40080?auto=format&fit=crop&w=2000&q=90"
+                titleSmall="INTERNATIONAL"
+                titleLarge="PULSE OF THE GLOBE"
+                subtitle="From the ancient footprints of Turkey to the wild frontiers of Georgia — we bridge the gap between imagination and itinerary."
+                backgroundImage="/assets/uae_luxury_hero.png"
                 searchType="tours"
-                city="Dubai"
-                weatherTemp={27}
-                weatherCondition="Clear"
+                city="Global"
+                weatherTemp={24}
+                weatherCondition="Adventurous"
             />
             <InternationalContent />
             <CTASection />

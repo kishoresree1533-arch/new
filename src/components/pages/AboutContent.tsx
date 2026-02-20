@@ -34,8 +34,8 @@ const TOURS = [
         location: "Dubai HQ",
         price: "Signature",
         rating: 5.0,
-        image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=800",
-        features: ["Operational Excellence", "Global Compliance", "24/7 Support"]
+        image: "/assets/dubai/Burj%20Khalifa.jpg",
+        features: ["Elite Ground Handling", "VVIP Concierge Services", "Luxury Fleet Management"]
     },
     {
         id: 2,
@@ -43,7 +43,8 @@ const TOURS = [
         location: "India Hub",
         price: "Excellence",
         rating: 5.0,
-        image: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?q=80&w=800"
+        image: "/assets/emirates.jpg",
+        features: ["Pan-Regional Logistics", "Cultural Specialist Access", "Heritage Travel Protocols"]
     },
     {
         id: 3,
@@ -51,7 +52,8 @@ const TOURS = [
         location: "Global",
         price: "Reliability",
         rating: 5.0,
-        image: "https://images.unsplash.com/photo-1436491865332-7a61a109c0f3?q=80&w=800"
+        image: "/assets/georgia_new.png",
+        features: ["Global Network Priority", "Diplomatic Support", "Cross-Border Coordination"]
     }
 ];
 
@@ -185,22 +187,22 @@ export default function AboutContent() {
         <div ref={containerRef} className="bg-white text-night selection:bg-gold/30">
 
             {/* ─── SECTION 1: PRESTIGIOUS MANIFESTO ─── */}
-            <section className="pt-20 pb-16 md:pt-32 md:pb-24 overflow-hidden">
+            <section className="pt-16 pb-12 md:pt-24 md:pb-16 overflow-hidden">
                 <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                         <motion.div
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.8 }}
-                            className="space-y-8"
+                            className="space-y-6"
                         >
-                            <div className="inline-flex items-center gap-3 px-4 py-2 bg-gold/5 border border-gold/10 rounded-full">
-                                <Award size={14} className="text-gold" />
-                                <span className="text-gold font-bold text-[9px] tracking-[0.3em] uppercase underline decoration-gold/20 underline-offset-4">Established 2016</span>
+                            <div className="inline-flex items-center gap-3 px-3 py-1.5 bg-gold/5 border border-gold/10 rounded-full">
+                                <Award size={12} className="text-gold" />
+                                <span className="text-gold font-bold text-[8px] tracking-[0.2em] uppercase">Established 2016</span>
                             </div>
 
-                            <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tight leading-[1.05]">
+                            <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight leading-tight">
                                 Architecting the <br />
                                 <span className="text-gold italic font-serif font-medium lowercase tracking-normal">Standard of Trust.</span>
                             </h2>
@@ -244,14 +246,14 @@ export default function AboutContent() {
             </section>
 
             {/* ─── SECTION 2: THE STRATEGIC OPERATIONS ─── */}
-            <section className="py-16 md:py-24 bg-[#FBFBFB] border-t border-b border-night/[0.03]">
+            <section className="py-12 md:py-16 bg-[#FBFBFB] border-t border-b border-night/[0.03]">
                 <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-                    <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4">
                         <div className="space-y-2">
-                            <span className="text-gold font-bold text-[9px] tracking-[0.4em] uppercase block">Global Operations</span>
-                            <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight">Our Exclusive Packages</h2>
+                            <span className="text-gold font-bold text-[8px] tracking-[0.3em] uppercase block">Global Operations</span>
+                            <h2 className="text-2xl md:text-4xl font-black uppercase tracking-tight">Our Exclusive Packages</h2>
                         </div>
-                        <p className="max-w-xs text-night/30 text-[13px] leading-relaxed italic">
+                        <p className="max-w-xs text-night/30 text-[11px] leading-relaxed italic">
                             Find your perfect getaway with our curated tour packages. Adventure, relaxation or culture—it&apos;s all here.
                         </p>
                     </div>

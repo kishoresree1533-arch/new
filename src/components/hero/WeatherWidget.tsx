@@ -2,7 +2,25 @@
 import { motion } from "framer-motion";
 import { CloudLightning, MapPin } from "lucide-react";
 
-export default function WeatherWidget() {
+interface WeatherWidgetProps {
+    city?: string;
+    temp?: number;
+    condition?: string;
+}
+
+export default function WeatherWidget({
+    city = "DUBAI",
+    temp = 27,
+    condition = "CLEAR"
+}: WeatherWidgetProps) {
+    const today = new Date();
+    const formattedDate = today.toLocaleDateString('en-US', {
+        weekday: 'long',
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+    }).toUpperCase();
+
     return (
         <motion.div
             className="flex flex-col items-end gap-2 text-white drop-shadow-2xl"
@@ -26,8 +44,8 @@ export default function WeatherWidget() {
                     <CloudLightning size={48} className="text-white/90" strokeWidth={1} />
                 </motion.div>
                 <div className="flex flex-col items-end">
-                    <span className="font-display text-[42px] leading-none font-bold">27°C</span>
-                    <span className="font-condensed tracking-[0.2em] text-[13px] uppercase text-white/70">Rain</span>
+                    <span className="font-display text-[42px] leading-none font-bold">{temp}°C</span>
+                    <span className="font-condensed tracking-[0.2em] text-[13px] uppercase text-white/70">{condition}</span>
                 </div>
             </div>
 
@@ -35,9 +53,9 @@ export default function WeatherWidget() {
             <div className="flex flex-col items-end gap-1 mt-2">
                 <div className="flex items-center gap-2">
                     <MapPin size={12} className="text-gold" />
-                    <span className="font-condensed tracking-[0.2em] text-[11px] uppercase font-bold text-white/90">DUBAI, UAE</span>
+                    <span className="font-condensed tracking-[0.2em] text-[11px] uppercase font-bold text-white/90">{city}, UAE</span>
                 </div>
-                <span className="font-condensed tracking-[0.2em] text-[10px] uppercase text-white/50">THURSDAY, FEB 18, 2021</span>
+                <span className="font-condensed tracking-[0.2em] text-[10px] uppercase text-white/50">{formattedDate}</span>
             </div>
         </motion.div>
     );

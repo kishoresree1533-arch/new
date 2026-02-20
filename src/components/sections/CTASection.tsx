@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { ArrowRight, Phone } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function CTASection() {
     const categories = [
@@ -59,9 +60,9 @@ export default function CTASection() {
                                     </div>
                                     <span className="text-white/60 text-xs font-bold uppercase tracking-widest">150+ exclusive destinations per season</span>
                                 </div>
-                                <button className="flex items-center gap-3 bg-white text-night px-8 py-4 rounded-full font-black uppercase text-[10px] tracking-widest hover:bg-gold transition-colors">
+                                <Link href="/contact" className="flex items-center gap-3 bg-white text-night px-8 py-4 rounded-full font-black uppercase text-[10px] tracking-widest hover:bg-gold transition-colors">
                                     Get started <ArrowUpRight size={14} />
-                                </button>
+                                </Link>
                             </div>
                         </motion.div>
 
@@ -74,22 +75,23 @@ export default function CTASection() {
                             <ul className="space-y-4 text-right">
                                 {/* Updated sub-points */}
                                 <li className="group/item overflow-hidden">
-                                    <motion.div
-                                        whileHover={{ x: -10 }}
+                                    <Link
+                                        href="/contact"
                                         className="text-white/40 hover:text-gold font-condensed tracking-[0.3em] text-[15px] md:text-[18px] uppercase font-bold cursor-pointer transition-all duration-300 flex items-center justify-end gap-3"
                                     >
                                         <div className="w-0 h-[1px] bg-gold group-hover/item:w-8 transition-all duration-300" />
                                         Contact Expert
-                                    </motion.div>
+                                    </Link>
                                 </li>
                                 <li className="group/item overflow-hidden">
-                                    <motion.div
-                                        whileHover={{ x: -10 }}
+                                    <Link
+                                        href="https://wa.me/971553550933"
+                                        target="_blank"
                                         className="text-white/40 hover:text-gold font-condensed tracking-[0.3em] text-[15px] md:text-[18px] uppercase font-bold cursor-pointer transition-all duration-300 flex items-center justify-end gap-3"
                                     >
                                         <div className="w-0 h-[1px] bg-gold group-hover/item:w-8 transition-all duration-300" />
                                         WhatsApp Now
-                                    </motion.div>
+                                    </Link>
                                 </li>
                             </ul>
                         </motion.div>
@@ -107,14 +109,16 @@ export default function CTASection() {
                             of an expert?
                         </div>
 
-                        <motion.button
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            className="bg-night text-gold px-10 py-5 rounded-2xl font-black uppercase text-[12px] tracking-[0.3em] flex items-center gap-4 group transition-colors hover:shadow-xl"
-                        >
-                            Schedule a Call
-                            <ArrowRight size={18} className="group-hover:translate-x-2 transition-transform duration-300" />
-                        </motion.button>
+                        <Link href="/contact">
+                            <motion.button
+                                whileHover={{ scale: 1.05 }}
+                                whileTap={{ scale: 0.95 }}
+                                className="bg-night text-gold px-10 py-5 rounded-2xl font-black uppercase text-[12px] tracking-[0.3em] flex items-center gap-4 group transition-colors hover:shadow-xl"
+                            >
+                                Schedule a Call
+                                <ArrowRight size={18} className="group-hover:translate-x-2 transition-transform duration-300" />
+                            </motion.button>
+                        </Link>
                     </motion.div>
                 </div>
 

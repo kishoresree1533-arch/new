@@ -2,6 +2,7 @@
 import { useRef } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 const EMIRATES = [
@@ -144,12 +145,12 @@ export default function EmiratesSection() {
                                         &quot;{emirate.quote}&quot;
                                     </p>
 
-                                    <button className="flex items-center gap-3 text-white font-bold text-[12px] uppercase tracking-[0.2em] group/btn">
+                                    <Link href="/uae/tours" className="flex items-center gap-3 text-white font-bold text-[12px] uppercase tracking-[0.2em] group/btn">
                                         <div className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center group-hover/btn:bg-gold group-hover/btn:text-night transition-all">
                                             <ArrowUpRight size={20} />
                                         </div>
                                         <span className="opacity-60 group-hover/btn:opacity-100 group-hover/btn:translate-x-2 transition-all">Explorer</span>
-                                    </button>
+                                    </Link>
                                 </div>
                             </div>
                         ))}

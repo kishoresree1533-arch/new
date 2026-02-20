@@ -12,10 +12,10 @@ export default function FleetPage() {
     return (
         <>
             <HeroSection
-                titleSmall="TRAVEL IN"
-                titleLarge="LUXURY FLEET"
-                subtitle="Command the roads of the UAE in our exclusive collection of ultra-luxury vehicles."
-                backgroundImage="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=2000&q=90"
+                titleSmall="FLEET"
+                titleLarge="LUXURY COMFORT"
+                subtitle="UAE Tours • Desert Safari • Fleet • Visa"
+                backgroundImage="/assets/fleet1.jpg"
                 searchType="tours"
                 city="Dubai"
                 weatherTemp={27}

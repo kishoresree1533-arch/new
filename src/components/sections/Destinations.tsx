@@ -1,5 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { ArrowUpRight, Star, MapPin, CheckCircle2, ChevronRight } from "lucide-react";
 import Image from "next/image";
 
@@ -116,9 +117,11 @@ export default function Destinations() {
                                     )}
 
                                     <div className="mt-auto flex justify-end">
-                                        <button className="bg-night px-8 py-3 rounded-2xl text-white text-[10px] font-black tracking-widest uppercase hover:bg-gold hover:text-night transition-all duration-300">
-                                            Booking
-                                        </button>
+                                        <Link href="/contact">
+                                            <button className="bg-night px-8 py-3 rounded-2xl text-white text-[10px] font-black tracking-widest uppercase hover:bg-gold hover:text-night transition-all duration-300">
+                                                Booking
+                                            </button>
+                                        </Link>
                                     </div>
                                 </div>
                             </motion.div>

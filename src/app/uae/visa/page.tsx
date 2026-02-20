@@ -12,17 +12,16 @@ export default function VisaPage() {
     return (
         <>
             <HeroSection
-                titleSmall="HASSLE-FREE"
-                titleLarge="UAE VISA"
-                subtitle="Swift, secure UAE visa assistance — tourist, transit, and long-term visas processed with care."
-                backgroundImage="https://images.unsplash.com/photo-1541614101331-1a5a3a194e92?auto=format&fit=crop&w=2000&q=90"
+                titleSmall="VISA SERVICES"
+                titleLarge="SEAMLESS GLOBAL ACCESS"
+                subtitle="Explore our comprehensive range of logistics and visa solutions tailored for the elite traveler."
+                backgroundImage="/assets/visa1.jpg"
                 searchType="packages"
                 city="Dubai"
                 weatherTemp={27}
                 weatherCondition="Clear"
             />
             <VisaContent />
-            <CTASection />
         </>
     );
 }

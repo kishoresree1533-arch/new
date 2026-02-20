@@ -1,8 +1,9 @@
 "use client";
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
 
 const EXPERIENCES = [
     {
@@ -194,9 +195,27 @@ export default function ExperienceCarousel() {
                                                 animate={{ opacity: 1, y: 0 }}
                                                 transition={{ delay: 0.3, duration: 0.8 }}
                                             >
-                                                <h2 className="text-white font-black text-4xl leading-[1.1] tracking-tight uppercase mb-4">
-                                                    {exp.title}
-                                                </h2>
+                                                <div className="flex flex-col gap-6">
+                                                    <h2 className="text-white font-black text-4xl leading-[1.1] tracking-tight uppercase">
+                                                        {exp.title}
+                                                    </h2>
+                                                    <Link href={
+                                                        exp.title === "Our Package" ? "/package" :
+                                                            exp.title === "International Tours" ? "/international" :
+                                                                exp.title === "UAE Tours" ? "/uae/tours" :
+                                                                    exp.title === "Desert Safari" ? "/uae/safari" :
+                                                                        exp.title === "Luxury Fleet" ? "/uae/fleet" :
+                                                                            exp.title === "Visa Service" ? "/uae/visa" : "/contact"
+                                                    }>
+                                                        <motion.button
+                                                            whileHover={{ scale: 1.05 }}
+                                                            whileTap={{ scale: 0.95 }}
+                                                            className="w-fit bg-gold text-night px-6 py-3 rounded-xl font-black text-[10px] tracking-widest uppercase flex items-center gap-2 pointer-events-auto"
+                                                        >
+                                                            Discover <ArrowUpRight size={14} />
+                                                        </motion.button>
+                                                    </Link>
+                                                </div>
                                             </motion.div>
                                         </div>
                                     </motion.div>

@@ -12,6 +12,7 @@ import {
     Sparkles
 } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 const BLUEPRINT_FEATURES = [
     {
@@ -114,13 +115,15 @@ export default function ServicesShowcase() {
                                 </div>
                             </div>
 
-                            <motion.button
-                                whileHover={{ scale: 1.05 }}
-                                whileTap={{ scale: 0.95 }}
-                                className="mt-12 px-10 py-4 bg-white text-night font-bold uppercase text-[10px] tracking-[0.4em] rounded-full hover:bg-gold transition-colors flex items-center gap-3 group"
-                            >
-                                Discover More Aero Flight <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                            </motion.button>
+                            <Link href="/uae/fleet">
+                                <motion.button
+                                    whileHover={{ scale: 1.05 }}
+                                    whileTap={{ scale: 0.95 }}
+                                    className="mt-12 px-10 py-4 bg-white text-night font-bold uppercase text-[10px] tracking-[0.4em] rounded-full hover:bg-gold transition-colors flex items-center gap-3 group"
+                                >
+                                    Discover More Aero Flight <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                                </motion.button>
+                            </Link>
                         </motion.div>
 
                         <div className="relative h-[600px] hidden lg:block">
@@ -262,12 +265,12 @@ export default function ServicesShowcase() {
                                         </div>
 
                                         <div className="pt-4">
-                                            <button className="flex items-center gap-3 text-white font-bold text-[9px] uppercase tracking-[0.4em] group/btn">
+                                            <Link href="/contact" className="flex items-center gap-3 text-white font-bold text-[9px] uppercase tracking-[0.4em] group/btn">
                                                 <span className="group-hover:text-gold transition-colors">INQUIRE PRIVATELY</span>
                                                 <div className="w-7 h-7 rounded-full border border-white/10 flex items-center justify-center group-hover/btn:border-gold group-hover/btn:bg-gold group-hover/btn:text-night transition-all duration-500">
                                                     <ArrowUpRight size={12} />
                                                 </div>
-                                            </button>
+                                            </Link>
                                         </div>
                                     </div>
                                 </div>

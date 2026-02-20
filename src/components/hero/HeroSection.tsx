@@ -1,5 +1,6 @@
 "use client";
-import Image from "next/image";
+import Link from "next/link";
+import Image, { StaticImageData } from "next/image";
 import { motion } from "framer-motion";
 import WeatherWidget from "./WeatherWidget";
 
@@ -8,7 +9,8 @@ interface HeroSectionProps {
     titleLarge: string;
     subtitle?: string;
     buttonText?: string;
-    backgroundImage: string;
+    backgroundImage: string | StaticImageData;
+    searchType?: string;
     city?: string;
     weatherTemp?: number;
     weatherCondition?: string;
@@ -17,8 +19,13 @@ interface HeroSectionProps {
 export default function HeroSection({
     titleSmall = "DISCOVER",
     titleLarge = "DUBAI",
+    subtitle,
     buttonText = "BOOK NOW",
     backgroundImage,
+    searchType,
+    city = "DUBAI",
+    weatherTemp = 27,
+    weatherCondition = "Clear",
 }: HeroSectionProps) {
     return (
         <section className="relative h-[60vh] lg:h-[100vh] w-full overflow-hidden bg-night flex items-center pt-20 lg:pt-0">
@@ -50,7 +57,7 @@ export default function HeroSection({
 
                 {/* 1. TOP ELEMENTS (Weather) */}
                 <div className="absolute top-8 lg:top-32 right-6 lg:right-24 h-auto scale-75 lg:scale-100">
-                    <WeatherWidget />
+                    <WeatherWidget city={city} temp={weatherTemp} condition={weatherCondition} />
                 </div>
 
                 {/* 3. UPPER SECTION (Text) */}
@@ -79,16 +86,24 @@ export default function HeroSection({
                             {titleLarge}
                         </h1>
 
-                        <div className="w-16 lg:w-24 h-[1px] lg:h-[2px] bg-gold mt-6 lg:mt-8 opacity-60 mb-10" />
+                        <div className="w-16 lg:w-24 h-[1px] lg:h-[2px] bg-gold mt-6 lg:mt-8 opacity-60 mb-6" />
 
-                        <motion.button
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 1, duration: 0.8 }}
-                            className="bg-gold text-night px-10 py-5 rounded-full font-black uppercase text-[10px] md:text-[12px] tracking-[0.4em] hover:bg-white transition-all transform hover:scale-110 active:scale-95 shadow-[0_20px_40px_rgba(0,0,0,0.3)]"
-                        >
-                            {buttonText}
-                        </motion.button>
+                        {subtitle && (
+                            <p className="max-w-[500px] text-white/70 font-condensed tracking-widest text-[12px] md:text-[14px] leading-relaxed mb-10 uppercase">
+                                {subtitle}
+                            </p>
+                        )}
+
+                        <Link href="/package">
+                            <motion.button
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 1, duration: 0.8 }}
+                                className="bg-gold text-night px-10 py-5 rounded-full font-black uppercase text-[10px] md:text-[12px] tracking-[0.4em] hover:bg-white transition-all transform hover:scale-110 active:scale-95 shadow-[0_20px_40px_rgba(0,0,0,0.3)]"
+                            >
+                                {buttonText}
+                            </motion.button>
+                        </Link>
                     </motion.div>
                 </div>
 

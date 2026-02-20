@@ -1,5 +1,6 @@
 import HeroSection from "@/components/hero/HeroSection";
 import PackageContent from "@/components/pages/PackageContent";
+import CTASection from "@/components/sections/CTASection";
 import { Metadata } from "next";
 import backgroundImage from "@/assets/hot airballon.jpg";
 
@@ -22,6 +23,7 @@ export default function PackagePage() {
                 weatherCondition="Clear"
             />
             <PackageContent />
+            <CTASection />
         </>
     );
 }
