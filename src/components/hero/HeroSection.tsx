@@ -7,8 +7,13 @@ interface HeroSectionProps {
     titleSmall: React.ReactNode;
     titleLarge: string;
     subtitle?: string;
+<<<<<<< HEAD
     buttonText?: string;
     backgroundImage: string;
+=======
+    backgroundImage: any;
+    searchType?: "hotels" | "tours" | "packages";
+>>>>>>> c9e4948db407d15b5eac337bd5166be479e65777
     city?: string;
     weatherTemp?: number;
     weatherCondition?: string;
